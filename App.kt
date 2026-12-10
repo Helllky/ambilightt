@@ -78,7 +78,7 @@ private val PAGE_PARTS = listOf(
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport"content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lumo</title>
 <style>
 :root{--bg:#f4f3f0;--card:#fff;--tx:#1d1d1f;--mut:#6b6b70;--bd:#e3e1dc;--ac:#e8890c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -137,8 +137,8 @@ pre{background:var(--field);border-radius:18px;padding:12px}
 .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,20,14,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .sheet[hidden]{display:none}
 .panel{width:100%;max-width:520px;max-height:82vh;overflow:auto;background:var(--card-solid);color:var(--tx);border-radius:32px 32px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:up .25s ease}
-@keyframes up{from{transform:translateY(4""",
-"""0px);opacity:0}to{transform:none;opacity:1}}
+@keyframes up{from{transform:translateY(40""",
+"""px);opacity:0}to{transform:none;opacity:1}}
 .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:20px}
 #scenes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #scenes button{height:92px;border:0;border-radius:26px;font-size:16px;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.25);box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
@@ -164,46 +164,56 @@ details.devmenu summary{cursor:pointer;color:var(--mut);padding:10px 0;font-size
 .days button{flex:1;min-width:0;padding:10px 0}
 .devrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .cnt{font-size:20px;font-weight:600}
+
+.dialwrap{position:relative;width:220px;height:220px;margin:6px auto 4px}
+.ptr{position:absolute;top:-4px;left:50%;margin-left:-9px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:14px solid var(--ac);z-index:3}
+.dial{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--card-solid) 0%,var(--card) 70%);border:1px solid var(--bd);box-shadow:var(--sh);touch-action:none;transition:transform .3s}
+.dial .it{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:2px solid var(--card-solid);box-shadow:0 4px 12px rgba(0,0,0,.25);transform-origin:center}
+.palette{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.sw{flex:1;height:44px;border-radius:16px;border:2px solid var(--card-solid);box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer;padding:0}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><h1>💡 Lumo</h1><button class="ic" id="openSet" aria-label="Настройки">⚙</button></div>
+<div class="top"><h1>Lumo</h1><button class="ic"id="openSet"aria-label="Настройки"><svg viewBox="0 0 24 24"width="22"height="22"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"><circle cx="12"cy="12"r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 16.9l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>
 <div id="preview"></div>
 <p id="msg"></p>
 
 <div class="card">
-<div class="devrow"><div><h2 style="margin:0 0 4px">Устройства</h2><div id="devCount" class="cnt">Нет устройств</div></div><button class="pri" id="add">+ Добавить</button></div>
+<div class="devrow"><div><h2 style="margin:0 0 4px">Устройства</h2><div id="devCount"class="cnt">Нет устройств</div></div><button class="pri"id="add">+ Добавить</button></div>
 </div>
 
 <div class="card">
 <h2>Питание</h2>
-<div class="row"><button class="big pri" id="on">Включить</button><button class="big" id="off">Выключить</button></div>
-<div class="row" style="margin-top:10px"><button id="sleep" style="flex:1">🌙 Таймер сна: выкл</button></div>
+<div class="row"><button class="big pri"id="on">Включить</button><button class="big"id="off">Выключить</button></div>
+<div class="row"style="margin-top:10px"><button id="sleep"style="flex:1"> Таймер сна: выкл</button></div>
 </div>
 
 <div class="card">
 <h2>Быстрые</h2>
-<div class="row" id="quick" style="gap:8px"></div>
+<div class="row"id="quick"style="gap:8px"></div>
 </div>
 <div class="card">
-<h2>Цвет</h2>
-<input type="range" id="hue" min="0" max="360" value="30">
+<h2>Тема</h2>
+<div class="dialwrap"><div class="ptr"></div><div id="dial" class="dial"></div></div>
+<div id="palette" class="palette"></div>
+<h2 style="margin-top:18px">Цвет</h2>
+<input type="range"id="hue"min="0"max="360"value="30">
 <div class="lbl"><span>Насыщенность</span><span id="sv">100%</span></div>
-<input type="range" id="sat" min="0" max="100" value="100">
+<input type="range"id="sat"min="0"max="100"value="100">
 <div class="lbl"><span>Яркость</span><span id="bv">100%</span></div>
-<input type="range" id="bri" min="1" max="100" value="100">
+<input type="range"id="bri"min="1"max="100"value="100">
 </div>
 
 <div class="card">
 <h2>Сцены</h2>
-<div class="row"><button class="big" id="openScenes">🎨 Выбрать сцену</button></div>
+<div class="row"><button class="big"id="openScenes"> Выбрать сцену</button></div>
 </div>
 
-<div class="card" id="schedCard" hidden>
-<h2>⏰ Расписание</h2>
+<div class="card"id="schedCard"hidden>
+<h2> Расписание</h2>
 <div id="schedList"></div>
-<div class="row" style="margin-top:10px"><button class="pri" id="addSched">+ Правило</button><button id="battBtn">Работа в фоне</button></div>
+<div class="row"style="margin-top:10px"><button class="pri"id="addSched">+ Правило</button><button id="battBtn">Работа в фоне</button></div>
 <p class="hint">Лента включается и выключается сама, даже когда приложение закрыто. Телефон должен быть рядом с лентой. На Xiaomi и Redmi включите для Lumo «Автозапуск» и «Без ограничений» в разделе батареи.</p>
 </div>
 
@@ -212,25 +222,26 @@ details.devmenu summary{cursor:pointer;color:var(--mut);padding:10px 0;font-size
 
 </main>
 
-<div id="sheet" class="sheet" hidden>
+<div id="sheet"class="sheet"hidden>
 <div class="panel">
-<div class="ph"><b>Сцены</b><button class="ic" id="closeScenes">✕</button></div>
+<div class="ph"><b>Сцены</b><button class="ic"id="closeScenes"><svg viewBox="0 0 24 24"width="16"height="16"fill="none"stroke="currentColor"stroke-width="2.4"stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="scenes"></div>
-<div class="row" style="margin-top:14px"><button id="pinMode" class="big" style="flex:1">📌 Закрепить</button></div>
-<h2 class="sh" style="margin:18px 0 8px">Своя сцена</h2>
-<div class="row"><input type="text" id="scnName" maxlength="20" placeholder="Название" style="flex:1;min-width:0;font:inherit;color:var(--tx);background:var(--field);border:1px solid var(--bd);border-radius:999px;padding:11px 16px"><button class="pri" id="saveScn">💾 Сохранить</button></div>
+<div class="row"style="margin-top:14px"><button id="pinMode"class="big"style="flex:1"> Закрепить</button></div>
+<h2 class="sh"style="margin:18px 0 8px">Своя сцена</h2>
+<div class="row"><input type="text"id="scnName"maxlength="20"placeholder="Название"style="flex:1;min-width:0;font:inherit;color:var(--tx);background:var(--field);border:1px solid var(--bd);border-radius:999px;padding:11px 16px"><button class="pri"id="saveScn"> Сохранить</button></div>
 <p class="hint">Сохраняется текущий цвет ленты. Закрепить можно до трёх сцен.</p>
 </div>
 </div>
 
-<div id="setsheet" class="sheet" hidden>
+<div id="setsheet"class="sheet"hidden>
 <div class="panel">
-<div class="ph"><b>Настройки</b><button class="ic" id="closeSet">✕</button></div>
-<h2 class="sh">Устройства</h2>
+<div class="ph"><b>Настройки</b><button class="ic"id="closeSet"><svg viewBox="0 0 24 24"width="16"height="16"fill="none"stroke="currentColor"stroke-width="2.4"stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<h2 class="sh">Устройс""",
+"""тва</h2>
 <div id="devs"></div>
-<label class="hint" style="display:flex;gap:8px;align-items:center;margin:10px 0 20px"><input type="checkbox" id="rgbw"> Есть отдельный белый канал (RGBW)</label>
+<label class="hint"style="display:flex;gap:8px;align-items:center;margin:10px 0 20px"><input type="checkbox"id="rgbw"> Есть отдельный белый канал (RGBW)</label>
 <h2 class="sh">Тема оформления</h2>
-<div class="seg" id="themeSeg"><button data-t="auto">Авто</button><button data-t="light">Светлая</button><button data-t="dark">Тёмная</button></div>
+<div class="seg"id="themeSeg"><button data-t="auto">Авто</button><button data-t="light">Светлая</button><button data-t="dark">Тёмная</button></div>
 <details class="devmenu"><summary>Меню разработчика</summary>
 <p class="hint">Что отправлено на ленту:</p>
 <pre id="log">пусто</pre>
@@ -238,16 +249,16 @@ details.devmenu summary{cursor:pointer;color:var(--mut);padding:10px 0;font-size
 </div>
 </div>
 
-<div id="schedsheet" class="sheet" hidden>
+<div id="schedsheet"class="sheet"hidden>
 <div class="panel">
-<div class="ph"><b>Правило</b><button class="ic" id="closeSched">✕</button></div>
-<input type="time" id="stime" class="tm" value="22:00">
+<div class="ph"><b>Правило</b><button class="ic"id="closeSched"><svg viewBox="0 0 24 24"width="16"height="16"fill="none"stroke="currentColor"stroke-width="2.4"stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<input type="time"id="stime"class="tm"value="22:00">
 <h2 class="sh">Действие</h2>
-<div class="seg" id="actSeg"><button data-a="on">Включить</button><button data-a="off">Выключить</button></div>
+<div class="seg"id="actSeg"><button data-a="on">Включить</button><button data-a="off">Выключить</button></div>
 <h2 class="sh">Дни</h2>
-<div class="days" id="daysBox"></div>
-<p class="hint" id="schedErr" style="color:#d9534f"></p>
-<div class="row" style="margin-top:14px"><button class="big pri" id="saveSched">Сохранить</button><button class="big" id="delSched">Удалить</button></div>
+<div class="days"id="daysBox"></div>
+<p class="hint"id="schedErr"style="color:#d9534f"></p>
+<div class="row"style="margin-top:14px"><button class="big pri"id="saveSched">Сохранить</button><button class="big"id="delSched">Удалить</button></div>
 </div>
 </div>
 
@@ -256,9 +267,8 @@ var devices=[], nid=1, state={on:true,r:255,g:140,b:0,mode:null}, logs=[];
 var KNOWN=[0xFFE5,0xFFD5,0xFFFF,0xFFE0,0xFFD0,0xFFF0,0xFF00,0xFFB0,0xFEE0,"6e400001-b5a3-f393-e0a9-e50e24dcca9e"];
 var ${'$'}=function(i){return document.getElementById(i)};
 function msg(t){${'$'}("msg").textContent=t}
-function hex(a){return a.map(function(x){return ("0"+x.toString(16)).slice(-2)}).join(" ")}
-function log(t){logs.uns""",
-"""hift(t);logs=logs.slice(0,10);${'$'}("log").textContent=logs.join("\n")}
+function hex(a){return a.map(function(x){return ("0"+x.toString(16)).slice(-2)}).join("")}
+function log(t){logs.unshift(t);logs=logs.slice(0,10);${'$'}("log").textContent=logs.join("\n")}
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 
 var P={
@@ -295,9 +305,9 @@ function reconnect(d,n){
 function render(){
  var nOk=devices.filter(function(d){return d.ok}).length;
  var want=devices.length>0;if(want!==_ka){_ka=want;try{AndroidBle.invoke(0,"keepalive",JSON.stringify({on:want}))}catch(e){}}
- ${'$'}("devCount").textContent=devices.length?("Подключено: "+nOk+(nOk<devices.length?" из "+devices.length:"")):"Нет устройств";
+ ${'$'}("devCount").textContent=devices.length?("Подключено:"+nOk+(nOk<devices.length?"из"+devices.length:"")):"Нет устройств";
  var el=${'$'}("devs");el.innerHTML="";
- if(!devices.length){el.innerHTML='<p class="hint" style="margin:0">Устройств нет. Нажмите «+ Добавить» на главном экране.</p>'}
+ if(!devices.length){el.innerHTML='<p class="hint"style="margin:0">Устройств нет. Нажмите «+ Добавить» на главном экране.</p>'}
  devices.forEach(function(d){
   var row=document.createElement("div");row.className="dev";
   var dot=document.createElement("span");dot.className="dot";dot.style.background=d.on?d.css:"#000";
@@ -314,14 +324,15 @@ function render(){
   var st=document.createElement("small");st.textContent=d.demo?"демо":(d.ok?"ок":"нет связи");
   lb.append(cb,nm,st);
   row.append(dot,lb);
-  var ed=document.createElement("button");ed.className="ic";ed.textContent="✎";ed.title="Переименовать";ed.onclick=function(){d.editing=true;render()};row.append(ed);
+  var ed=document.createElement("button");ed.className="ic";ed.innerHTML='<svg viewBox="0 0 24 24"width="16"height="16"fill="none"stroke="currentColor"stroke-width="2"stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';ed.title="Переименовать";ed.onclick=function()""",
+"""{d.editing=true;render()};row.append(ed);
   if(!d.demo){
    var sel=document.createElement("select");
    [["ledwf","LEDnetWF"],["ledwf2","LEDnetWF (RGB)"],["magic","Magic Home"],["elk","ELK-BLEDOM"]].forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];if(d.proto===o[0])op.selected=true;sel.append(op)});
-   sel.onchange=function(){d.proto=sel.value;log(d.name+": протокол "+d.proto);saveDevs()};
+   sel.onchange=function(){d.proto=sel.value;log(d.name+": протокол"+d.proto);saveDevs()};
    row.append(sel);
   }
-  var rm=document.createElement("button");rm.textContent="✕";rm.onclick=function(){
+  var rm=document.createElement("button");rm.innerHTML='<svg viewBox="0 0 24 24"width="16"height="16"fill="none"stroke="currentColor"stroke-width="2.4"stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';rm.onclick=function(){
    if(d.dev&&d.dev.gatt&&d.dev.gatt.connected)d.dev.gatt.disconnect();
    devices=devices.filter(function(x){return x!==d});render();syncSched();saveDevs()};
   row.append(rm);el.append(row)});
@@ -352,13 +363,12 @@ async function pump(d){
     try{
      if(d.char.properties.writeWithoutResponse)await d.char.writeValueWithoutResponse(u);else await d.char.writeValue(u);
     }catch(e){await d.char.writeValue(u)}
-    log(d.name+" ["+d.proto+"] "+hex(Array.from(u)));
+    log(d.name+"["+d.proto+"]"+hex(Array.from(u)));
     await sleep(40);
    }
    d.ok=true;
   }
- }catch(e){d.ok=false;log("ОШИБКА "+d.name+": "+e.message);msg("Ошибка связи с "+""",
-"""d.name+": "+e.message)}
+ }catch(e){d.ok=false;log("ОШИБКА"+d.name+":"+e.message);msg("Ошибка связи с"+d.name+":"+e.message)}
  d.busy=false;render();
 }
 
@@ -374,11 +384,11 @@ async function connectGatt(dev){
    var p=cs[j].properties;
    if(!(p.write||p.writeWithoutResponse))continue;
    var u=cs[j].uuid.slice(4,8);
-   if(["ffe9","ffd9","fff3","ff01"].indexOf(u)>=0)return {ch:cs[j],proto:u==="fff3"?"elk":(u==="ff01"?"ledwf":"magic"),info:"службы "+names.join(",")+", канал "+u};
-   if(!best)best={ch:cs[j],proto:"magic",info:"службы "+names.join(",")+", канал "+u+" (неизвестный!)"};
+   if(["ffe9","ffd9","fff3","ff01"].indexOf(u)>=0)return {ch:cs[j],proto:u==="fff3"?"elk":(u==="ff01"?"ledwf":"magic"),info:"службы"+names.join(",")+", канал"+u};
+   if(!best)best={ch:cs[j],proto:"magic",info:"службы"+names.join(",")+", канал"+u+"(неизвестный!)"};
   }
  }
- if(!best)throw new Error("не найден канал записи, службы: "+names.join(","));
+ if(!best)throw new Error("не найден канал записи, службы:"+names.join(","));
  return best;
 }
 
@@ -386,17 +396,17 @@ async function addBle(){
  if(!navigator.bluetooth){msg("Web Bluetooth недоступен. Откройте страницу в Chrome на Android или компьютере.");return}
  try{
   var dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:KNOWN});
-  msg("Подключаюсь к "+(dev.name||"устройству")+"…");
+  msg("Подключаюсь к"+(dev.name||"устройству")+"…");
   var r=await connectGatt(dev);
   var d={id:nid++,name:savedName(dev)||dev.name||"Лента",dev:dev,char:r.ch,proto:/^LEDnetWF/i.test(dev.name||"")?"ledwf":r.proto,sel:true,ok:true,on:true,css:"rgb(255,140,0)"};
   watch(d);
   devices.push(d);syncSched();saveDevs();
-  log(d.name+": "+r.info+", протокол "+d.proto);
-  msg("Подключено: "+d.name);render();
+  log(d.name+":"+r.info+", протокол"+d.proto);
+  msg("Подключено:"+d.name);render();
  }catch(e){
   if(e.name==="NotFoundError")msg("Устройство не выбрано. Включите ленту, закройте приложение Zengge и попробуйте снова.");
   else if(e.name==="SecurityError"||/policy/i.test(e.message))msg("Браузер блокирует Bluetooth во встроенной странице. Откройте ссылку прямо в Chrome.");
-  else msg("Не удалось подключиться: "+e.message);
+  else msg("Не удалось подключиться:"+e.message);
  }
 }
 
@@ -428,16 +438,17 @@ ${'$'}("off").onclick=function(){send(function(d){return [P[d.proto].off()]},fal
 ["hue","sat","bri"].forEach(function(i){${'$'}(i).oninput=fromSliders});
 
 var SCN=[
- {n:"🕯 Тёплый",w:"w",c:[255,185,100]},{n:"⚪ Белый",w:"w100",c:[255,255,255]},{n:"☀️ Дневной",c:[205,228,255]},{n:"❄️ Холодный",c:[160,200,255]},
- {n:"📖 Чтение",c:[255,170,80]},{n:"🎬 Кино",c:[40,20,90]},{n:"🌅 Закат",c:[255,70,10]},{n:"🌙 Ночник",c:[40,8,0]},
- {n:"🔥 Камин",c:[255,90,10]},{n:"🌇 Янтарь",c:[255,150,0]},{n:"🍑 Персик",c:[255,140,110]},{n:"🪸 Коралл",c:[255,80,90]},
- {n:"🌸 Сакура",c:[255,120,170]},{n:"✨ Романтика",c:[200,20,80]},{n:"💜 Лаванда",c:[160,110,255]},{n:"🍇 Виноград",c:[110,30,170]},
- {n:"🌌 Космос",c:[30,20,140]},{n:"🌊 Океан",c:[0,120,255]},{n:"🧊 Лёд",c:[140,220,255]},{n:"🍃 Мята",c:[90,255,170]},
- {n:"🌿 Лес",c:[20,200,60]},{n:"🌴 Тропики",c:[0,220,140]},{n:"🍋 Лимон",c:[255,220,20]},{n:"🟣 Неон",c:[255,0,200]}
+ {n:"Тёплый",w:"w",c:[255,185,100]},{n:"Белый",w:"w100",c:[255,255,255]},{n:"Дневной",c:[205,228,255]},{n:"Холодный",c:[160,200,255]},
+ {n:"Чтение",c:[255,170,80]},{n:"Кино",c:[40,20,90]},{n:"Закат",c:[255,70,10]},{n:"Ночник",c:[40,8,0]},
+ {n:"Камин",c:[255,90,10]},{n:"Янтарь",c:[255,150,0]},{n:"Персик",c:[255,140,110]},{n:"Коралл",c:[255,80,90]},
+ {n:"Сакура",c:[255,120,170]},{n:"Романтика",c:[200,20,80]},{n:"Лаванда",c:[160,110,255]},{n:"Виноград",c:[110,30,170]},
+ {n:"Космос",c:[30,20,140]},{n:"Океан",c:[0,120,255]},{n:"Лёд",c:[140,220,255]},{n:"Мята",c:[90,255,170]},
+ {n:"Лес",c:[20,200,60]},{n:"Тропики",c:[0,220,140]},{n:"Лимон",c:[255,220,20]},{n:"Неон",c:[255,0,200]}
 ];
-var DEF_PINS=["🕯 Тёплый","🎬 Кино","🌅 Закат"];
+var DEF_PINS=["Тёплый","Кино","Закат"];
 var pins=DEF_PINS,custom=[];
-try{var pp=JSON.parse(localStorage.getItem("lumo-pins")||"null");if(Array.isArray(pp))pins=pp}catch(e){}
+try{var pp=JSON.parse(localStorage.getItem("lumo-pins")||"null");if(Array.isArray(pp))pins=pp.m""",
+"""ap(function(n){return String(n).replace(/[\u2300-\u27BF\u2B00-\u2BFF\uFE0F\u200D\uD800-\uDFFF]/g,"").trim()})}catch(e){}
 try{custom=JSON.parse(localStorage.getItem("lumo-scenes")||"[]")||[]}catch(e){custom=[]}
 var pinMode=false;
 function allScn(){return SCN.concat(custom)}
@@ -459,22 +470,21 @@ function togglePin(n){
 function renderQuick(){
  var q=${'$'}("quick");if(!q)return;q.innerHTML="";
  var list=pins.map(findScn).filter(Boolean);
- if(!list.length){q.innerHTML='<p class="hint" style="margin:0">Закрепите сцены в окне «Сцены» (📌).</p>';return}
+ if(!list.length){q.innerHTML='<p class="hint"style="margin:0">Закрепите сцены в окне «Сцены» ().</p>';return}
  list.forEach(function(s){var b=document.createElement("button");b.textContent=s.n;tileBg(b,s.c);b.style.flex="1";b.style.padding="16px 6px";b.onclick=function(){applyScn(s)};q.append(b)});
 }
 function renderScn(){
  var box=${'$'}("scenes");box.innerHTML="";
  allScn().forEach(function(s){
   var b=document.createElement("button");
-  b.textContent=s.n+(pinMode&&pins.indexOf(s.n)>=0?" 📌":"");
+  b.textContent=s.n+(pinMode&&pins.indexOf(s.n)>=0?"":"");
   tileBg(b,s.c);
   b.onclick=function(){if(pinMode){togglePin(s.n);return}applyScn(s)};
   box.append(b)});
  renderQuick();
 }
-${'$'}("pinMode").onclick=function(){pinMode=!pinMode;this.textContent=pinMode?"Готово":"📌 Закрепить";this.className=pinMode?"pri big":"big";renderScn()};
-${'$'}("saveScn").on""",
-"""click=function(){
+${'$'}("pinMode").onclick=function(){pinMode=!pinMode;this.textContent=pinMode?"Готово":"Закрепить";this.className=pinMode?"pri big":"big";renderScn()};
+${'$'}("saveScn").onclick=function(){
  var n=(${'$'}("scnName").value||"").trim();
  if(!n){msg("Введите название сцены");return}
  custom=custom.filter(function(x){return x.n!==n});
@@ -482,10 +492,10 @@ ${'$'}("saveScn").on""",
  saveQ("lumo-scenes",custom);
  ${'$'}("scnName").value="";renderScn();msg("Сцена «"+n+"» сохранена");
 };
-try{renderScn()}catch(e){msg("Ошибка сцен: "+e.message)}
+try{renderScn()}catch(e){msg("Ошибка сцен:"+e.message)}
 
-var fx=[["🌈 Радуга",0x25],["💓 Пульс",0x26],["🔴 Пульс красный",0x27],["🟢 Пульс зелёный",0x28],["🔵 Пульс синий",0x29],["⚡ Стробоскоп",0x30],["🔀 Смена цвета",0x37],["✨ Плавно",0x38]];
-fx=[["🌈 Радуга",0x25],["🔴 Красный",0x26],["🟢 Зелёный",0x27],["🔵 Синий",0x28],["🟣 Фиолетовый",0x2B],["🟠 Красно-синий",0x2E],["⚡ Стробоскоп",0x30],["🎆 Скачки цвета",0x38]];
+var fx=[["Радуга",0x25],["Пульс",0x26],["Пульс красный",0x27],["Пульс зелёный",0x28],["Пульс синий",0x29],["Стробоскоп",0x30],["Смена цвета",0x37],["Плавно",0x38]];
+fx=[["Радуга",0x25],["Красный",0x26],["Зелёный",0x27],["Синий",0x28],["Фиолетовый",0x2B],["Красно-синий",0x2E],["Стробоскоп",0x30],["Скачки цвета",0x38]];
 function sendFx(i){
  var pct=+${'$'}("spd").value,sp=Math.max(1,Math.round(32-pct*31/100));
  state.mode=i;
@@ -536,21 +546,22 @@ function schedSave(){
 }
 function daysText(d){
  var k=d.slice().sort().join();
- if(d.length===7)return "Каждый день";
- if(k==="1,2,3,4,5")return "Будни";
- if(k==="0,6")return "Выходные";
- return DORD.filter(function(n){return d.indexOf(n)>=0}).map(function(n){return DNAME[n]}).join(" ");
+ if(d.length===7)return"Каждый день";
+ if(k==="1,2,3,4,5")return"Будни";
+ if(k==="0,6")return"Выходные";
+ return DORD.filter(function(n){return d.indexOf(n)>=0}).map(function(n){return DNAME[n]}).join("");
 }
 function renderSched(){
  ${'$'}("schedCard").hidden=!hasNative();
  var el=${'$'}("schedList");el.innerHTML="";
- if(!sched.length){el.innerHTML='<p class="hint" style="margin:0">Правил пока нет.</p>';return}
+ if(!sched.length){el.innerHTML='<p class="hint"style="margin:0">Правил пока нет.</p>';return}
  sched.forEach(function(x){
   var row=document.createElement("div");row.className="dev";
   var cb=document.createElement("input");cb.type="checkbox";cb.checked=x.e;cb.onchange=function(){x.e=cb.checked;schedSave()};
   var tx=document.createElement("div");tx.style.flex="1";tx.style.cursor="pointer";
   var t=document.createElement("b");t.style.fontSize="22px";t.textContent=x.t;
-  var ac=document.createElement("span");ac.textContent="  "+(x.a==="on"?"Включить":"Выключить");
+  var ac=document.createElement("span");ac.textContent=""+(x.a=""",
+"""=="on"?"Включить":"Выключить");
   var sm=document.createElement("small");sm.style.display="block";sm.textContent=daysText(x.d);
   tx.append(t,ac,sm);tx.onclick=function(){openSched(x)};
   row.append(cb,tx);el.append(row)});
@@ -583,8 +594,7 @@ ${'$'}("delSched").onclick=function(){sched=sched.filter(function(x){return x.id
 ${'$'}("battBtn").onclick=function(){try{AndroidBle.invoke(0,"battery","{}")}catch(e){}};
 renderSched();
 
-/* ---- память устройств ---""",
-"""- */
+/* ---- память устройств ---- */
 async function restoreDevs(){
  if(typeof AndroidBle==="undefined"||!window.__bleDevice)return;
  var saved=[];try{saved=JSON.parse(localStorage.getItem("lumo-devs")||"[]")}catch(e){}
@@ -613,8 +623,8 @@ restoreDevs();
 var SLP=[0,15,30,60],sleepMin=0,sleepEnd=0,sleepT=null,sleepBase=null;
 function sleepLabel(){
  var b=${'$'}("sleep");
- if(!sleepEnd){b.textContent="🌙 Таймер сна: выкл";return}
- b.textContent="🌙 Сон через "+Math.max(1,Math.ceil((sleepEnd-Date.now())/60000))+" мин";
+ if(!sleepEnd){b.textContent="Таймер сна: выкл";return}
+ b.textContent="Сон через"+Math.max(1,Math.ceil((sleepEnd-Date.now())/60000))+"мин";
 }
 function sleepStop(){
  sleepEnd=0;sleepMin=0;sleepBase=null;
@@ -645,9 +655,67 @@ ${'$'}("sleep").onclick=function(){
  sleepEnd=Date.now()+sleepMin*60000;
  if(!sleepT)sleepT=setInterval(sleepTick,1000);
  sleepLabel();
- msg("Лента погаснет через "+sleepMin+" мин");
+ msg("Лента погаснет через"+sleepMin+"мин");
 };
 sleepLabel();
+
+/* ---- темы: барабан, палитра и ползунки ---- */
+var THEMES=[
+ {n:"Тёплая",hsv:[30,60,100],c:[[255,185,100],[255,140,60],[255,200,150],[255,230,190],[255,120,80],[255,170,40]]},
+ {n:"Закат",hsv:[15,90,100],c:[[255,70,10],[255,110,60],[230,40,90],[255,160,90],[200,30,120],[255,90,40]]},
+ {n:"Океан",hsv:[210,100,100],c:[[0,120,255],[40,180,255],[0,80,200],[120,220,255],[0,200,220],[30,140,255]]},
+ {n:"Лес",hsv:[120,85,80],c:[[20,200,60],[90,255,170],[0,160,90],[160,230,120],[40,220,140],[10,120,50]]},
+ {n:"Неон",hsv:[315,100,100],c:[[255,0,200],[0,255,220],[160,0,255],[255,60,160],[0,200,255],[255,255,0]]},
+ {n:"Космос",hsv:[250,85,70],c:[[30,20,140],[110,30,170],[80,60,220],[160,110,255],[20,40,90],[200,120,255]]}
+];
+var ti=0;try{ti=+(localStorage.getItem("lumo-theme-idx")||0)||0}catch(e){}
+var dialRot=0,dragStart=null,dragBase=0;
+function themeGrad(t){var a=t.c[0],b=t.c[1];return "linear-gradient(135deg,rgb("+a.join(",")+"),rgb("+b.join(",")+"))"}
+function renderDial(){
+ var d=${'$'}("dial");d.innerHTML="";
+ THEMES.forEach(function(t,i){
+  var it=document.createElement("div");it.className="it";
+  it.style.background=themeGrad(t);
+  it.style.transform="rotate("+(i*60)+"deg) translate(0,-80px) rotate("+(-i*60)+"deg)";
+  it.title=t.n;d.append(it);
+ });
+ d.style.transform="rotate("+dialRot+"deg)";
+}
+function renderPalette(){
+ var box=${'$'}("palette");box.innerHTML="";
+ THEMES[ti].c.forEach(function(c){
+  var b=document.createElement("button");b.className="sw";
+  b.style.background="rgb("+c.join(",")+")";
+  b.onclick=function(){setColor(c[0],c[1],c[2]);syncSliders(c)};
+  box.append(b);
+ });
+}
+function sync""",
+"""Sliders(rgb){
+ var m=rgb2hsv(rgb[0],rgb[1],rgb[2]);
+ ${'$'}("hue").value=m[0];${'$'}("sat").value=m[1];${'$'}("bri").value=Math.max(1,m[2]);
+ ${'$'}("sv").textContent=${'$'}("sat").value+"%";${'$'}("bv").textContent=${'$'}("bri").value+"%";
+}
+function selectTheme(idx){
+ ti=idx;try{localStorage.setItem("lumo-theme-idx",String(idx))}catch(e){}
+ var t=THEMES[idx];
+ syncSliders(hsv(t.hsv[0],t.hsv[1],t.hsv[2]));
+ renderPalette();
+ var c=hsv(t.hsv[0],t.hsv[1],t.hsv[2]);
+ setColor(c[0],c[1],c[2]);
+}
+var dial=${'$'}("dial");
+function dialAng(e){var r=dial.getBoundingClientRect();return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI}
+dial.onpointerdown=function(e){dragStart=dialAng(e);dragBase=dialRot;dial.setPointerCapture(e.pointerId);dial.style.transition="none"};
+dial.onpointermove=function(e){if(dragStart===null)return;var d=dialAng(e)-dragStart;if(d>180)d-=360;if(d<-180)d+=360;dialRot=dragBase+d;dial.style.transform="rotate("+dialRot+"deg)"};
+function dialEnd(){
+ if(dragStart===null)return;dragStart=null;
+ var idx=((Math.round(-dialRot/60)%6)+6)%6;
+ dialRot=-idx*60;dial.style.transition="transform .3s";dial.style.transform="rotate("+dialRot+"deg)";
+ selectTheme(idx);
+}
+dial.onpointerup=dialEnd;dial.onpointercancel=dialEnd;
+dialRot=-ti*60;renderDial();renderPalette();
 </script>
 </body>
 </html>
